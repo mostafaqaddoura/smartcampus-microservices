@@ -1,0 +1,5 @@
+com\iug\smartcampus\userservice\UserServiceApplication.class
+com\iug\smartcampus\userservice\model\User.class
+com\iug\smartcampus\userservice\controller\UserController.class
+com\iug\smartcampus\userservice\service\UserService.class
+com\iug\smartcampus\userservice\repository\UserRepository.class

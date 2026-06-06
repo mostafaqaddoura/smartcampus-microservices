@@ -1,0 +1,5 @@
+com\iug\smartcampus\notificationservice\controller\NotificationController.class
+com\iug\smartcampus\notificationservice\model\Notification.class
+com\iug\smartcampus\notificationservice\service\NotificationService.class
+com\iug\smartcampus\notificationservice\service\NotificationRepository.class
+com\iug\smartcampus\notificationservice\NotificationServiceApplication.class

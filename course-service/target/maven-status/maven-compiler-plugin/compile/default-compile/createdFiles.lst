@@ -1,0 +1,7 @@
+com\iug\smartcampus\courseservice\repository\EnrollmentRepository.class
+com\iug\smartcampus\courseservice\model\Enrollment.class
+com\iug\smartcampus\courseservice\model\Course.class
+com\iug\smartcampus\courseservice\service\CourseService.class
+com\iug\smartcampus\courseservice\CourseServiceApplication.class
+com\iug\smartcampus\courseservice\repository\CourseRepository.class
+com\iug\smartcampus\courseservice\controller\CourseController.class

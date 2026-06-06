@@ -1,0 +1,37 @@
+# SmartCampus Microservices Implementation Plan
+
+The current implementation has the basic structure and CRUD operations for the four microservices (`user-service`, `course-service`, `notification-service`, `api-gateway`), but it lacks inter-service communication and some critical components for the API Gateway to function properly.
+
+## Proposed Changes
+
+### 1. API Gateway
+The `application.yml` configures circuit breakers for routing, but the required dependencies and fallback endpoints are missing.
+- **[MODIFY]** `api-gateway/pom.xml`: Add `spring-cloud-starter-circuitbreaker-reactor-resilience4j`.
+- **[NEW]** `FallbackController.java`: Create a REST controller to handle `/fallback/users` and `/fallback/courses` and return meaningful fallback responses.
+
+### 2. Course Service
+The `notification-service` is meant to handle "enrollment confirmations" and "alerts", but the `course-service` does not currently communicate with it.
+- **[MODIFY]** `course-service/pom.xml`: Add `spring-cloud-starter-openfeign` to enable declarative REST clients.
+- **[MODIFY]** `CourseServiceApplication.java`: Add `@EnableFeignClients`.
+- **[NEW]** `client/NotificationClient.java`: Create a Feign client interface mapped to `notification-service`.
+- **[NEW]** `dto/NotificationRequest.java`: Create a DTO to send notifications.
+- **[MODIFY]** `service/CourseService.java`: Inject the Feign client and send a notification when a student successfully enrolls in or drops a course.
+
+### 3. User Service
+When a new user is created, we should send a welcome notification.
+- **[MODIFY]** `user-service/pom.xml`: Add `spring-cloud-starter-openfeign`.
+- **[MODIFY]** `UserServiceApplication.java`: Add `@EnableFeignClients`.
+- **[NEW]** `client/NotificationClient.java`: Create a Feign client interface mapped to `notification-service`.
+- **[NEW]** `dto/NotificationRequest.java`: Create a DTO to send notifications.
+- **[MODIFY]** `service/UserService.java`: Inject the Feign client and send a welcome notification upon successful user creation.
+
+## User Review Required
+> [!IMPORTANT]
+> The current architecture uses direct URLs (`http://notification-service:8083`) for inter-service communication instead of a Service Discovery registry like Eureka. This works well within the existing Docker Compose setup. Please let me know if you would prefer adding Eureka Server for service discovery instead!
+
+## Verification Plan
+### Automated Tests
+- Run `mvn clean install` to ensure all projects compile and tests pass.
+### Manual Verification
+- Test the fallback mechanism by making a request to the API Gateway with a downstream service offline.
+- Verify that inter-service communication works by creating an enrollment and checking if a notification is persisted in the `notification-service`.
